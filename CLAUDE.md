@@ -1,6 +1,6 @@
 # Hold the Gate
 
-A defence game (French title "Tenez la porte"). One file, `index.html`, no build step, no
+A defence game (French title "Tenez la porte"). `index.html` plus the pictures in `img/`, no build step, no
 dependencies. First version 2026-12-28. Robert asked for: enemies trying to reach a target
 or hole, soldiers shooting them down, stronger weapons as the game advances, enemies that
 get harder and some faster, and placing the army strategically. It is an original design in
@@ -15,6 +15,25 @@ First request: enemies heading for a target, soldiers shooting them, stronger we
 game advances, tougher and faster enemies, strategic placement. While it was being built
 (2026-12-28) he added: "make this game very interesting. need really nice graphics. make
 multiple levels." Keep raising the art and variety; plain circles are not acceptable.
+
+## Art (redone 2026-12-28)
+
+Robert found the first version (round cartoon soldiers and blob raiders drawn in code) "too childish" and asked for
+graphics good enough for adults, made with Higgsfield. He chose a realistic military look. So the game is no longer
+one file: `img/` holds 21 WebP pictures (about 1 MB) generated on his Higgsfield account (model nano_banana_3, under
+1 credit each) and cut out and sized here.
+
+- Terrain, one per landscape, drawn under the road: `meadow`, `desert`, `snow`, `dusk` (810 x 1080).
+- Soldiers `rifle`, `sniper`, `ice`, `gunner`, `bazooka` standing in `nest` (sandbags); raiders `walker` (foot soldier),
+  `runner` (motorbike), `brute` (armoured car), `swarm` (drone), `pod` (truck that releases drones), `boss` (tank);
+  scenery `tree`, `rock`, `pine`, `ruin`; the base `gate`.
+- Moving sprites face right. `SPR` gives each its length in tiles, the point it turns around and where its muzzle is.
+  `IMG` loads them; `sprite()` draws one; until a picture has loaded a plain shape is drawn instead.
+- The road, wheel ruts, shadows, muzzle flashes, explosions and the flag are still drawn in code.
+- To make a new sprite the same way: ask for a strict top-down view, subject facing the top of the image, on a flat
+  pure magenta background; then key out the magenta, turn it to face right, trim and resize (the script used is not
+  in the repo; it is a few lines of Python with Pillow and numpy). Spending Higgsfield credits needs Robert's yes.
+- Screens use Oswald headings, dark panels and amber accents. No cartoon faces, no candy colours.
 
 ## How it works
 
