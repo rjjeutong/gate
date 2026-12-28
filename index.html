@@ -441,8 +441,8 @@ function onEvent(ev,arg){
   else if(ev==='last'){ flash(L().lastWave); beep(90,.6,'sawtooth',.06,60); }
   else if(ev==='clear'){ note(L().waveClear(G.wave)); beep(520,.12,'triangle',.05,780); }
   else if(ev==='unlock'){ flash(L().newW(L().name[arg])); newKind=arg; setTimeout(()=>{ if(newKind===arg) newKind=null; },2400); }
-  else if(ev==='win'){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.06),i*130)); setTimeout(showEnd,1100); }
-  else if(ev==='over'){ beep(300,.7,'sawtooth',.06,50); setTimeout(showEnd,900); }
+  else if(ev==='win'){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.06),i*130)); { const g=G; setTimeout(()=>{ if(G===g) showEnd(); },1100); } }
+  else if(ev==='over'){ beep(300,.7,'sawtooth',.06,50); { const g=G; setTimeout(()=>{ if(G===g) showEnd(); },900); } }
 }
 function flash(t){ const f=$('flash'); f.textContent=t; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 function bump(id){ const e=$(id); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
